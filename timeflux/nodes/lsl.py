@@ -11,13 +11,12 @@ import os
 import pandas as pd
 import numpy as np
 import uuid
+import pylsl
 from pylsl import (
     StreamInfo,
     StreamOutlet,
     StreamInlet,
-    resolve_stream,
     resolve_byprop,
-    pylsl,
 )
 from time import time
 from timeflux.core.node import Node
