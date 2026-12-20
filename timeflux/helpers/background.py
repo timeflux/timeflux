@@ -78,7 +78,8 @@ class Task(Runner):
 
     def start(self):
         """Run the task."""
-        self._process = Popen(["python", "-m", __name__, str(self._port)])
+        # The interpreter running this process, not whichever "python" is first on the PATH
+        self._process = Popen([sys.executable, "-m", __name__, str(self._port)])
         self._send(
             {
                 "instance": self.instance,
